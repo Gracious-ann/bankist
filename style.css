@@ -16,7 +16,7 @@ html {
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: #444;
   background-color: #f3f3f3;
   height: 100vh;
@@ -294,4 +294,28 @@ h2 {
 
 .timer {
   font-weight: 600;
+}
+
+.btnLog {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 500;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+}
+.btnLog--flat {
+  background: #2b6cb0;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(43, 108, 176, 0.15);
+}
+.btnLog--flat:active {
+  transform: translateY(1px);
+}
+.btnLog--flat:focus {
+  outline: 3px solid rgba(43, 108, 176, 0.25);
+  outline-offset: 2px;
 }
