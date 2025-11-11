@@ -78,16 +78,19 @@ const printAcc = function (accountUser) {
   calcDisplaySummery(accountUser);
 };
 
-const displayMovement = function (account) {
+const displayMovement = function (account, sort = false) {
   containerMovements.innerHTML = '';
-  account.movements.forEach((mov, i) => {
+  const mov = sort
+    ? account.movements.slice().sort((a, b) => a - b)
+    : account.movements;
+  mov.forEach((mov, i) => {
     const type = mov > 0 ? 'deposit' : 'withdrawal';
 
     const html = `<div class="movements__row">
           <div class="movements__type movements__type--${type}">${
       i + 1
     } ${type}</div>
-          <div class="movements__value">${mov} €</div>
+          <div class="movements__value">${mov.toFixed(2)} €</div>
         </div>`;
 
     containerMovements.insertAdjacentHTML('afterbegin', html);
@@ -116,7 +119,7 @@ const displayTotalBalance = function (account) {
     0
   );
 
-  labelBalance.textContent = `${account.balance} €`;
+  labelBalance.textContent = `${account.balance.toFixed(2)} €`;
 
   // console.log(balance);
 };
@@ -126,19 +129,19 @@ const calcDisplaySummery = function (account) {
     .filter(mov => mov > 0)
     .reduce((acum, mov) => acum + mov, 0);
 
-  labelSumIn.textContent = `${income} €`;
+  labelSumIn.textContent = `${income.toFixed(2)} €`;
 
   const outcome = account.movements
     .filter(mov => mov < 0)
     .reduce((acum, mov) => acum + mov, 0);
 
-  labelSumOut.textContent = `${Math.abs(outcome)} €`;
+  labelSumOut.textContent = `${Math.abs(outcome.toFixed(2))} €`;
 
   const interest = account.movements
     .filter(mov => mov > 0)
     .map(mov => (mov * account.interestRate) / 100)
     .reduce((acum, mov) => acum + mov, 0);
-  labelSumInterest.textContent = `${interest} €`;
+  labelSumInterest.textContent = `${interest.toFixed(2)} €`;
 };
 
 btnLogin.addEventListener('click', function (e) {
@@ -210,7 +213,7 @@ btnLoan.addEventListener('click', function (e) {
 
   const amountLoan = Number(inputLoanAmount.value);
   if (accountUser.movements.some(mov => mov >= amountLoan * 0.1)) {
-    accountUser.movements.push(amountLoan);
+    accountUser.movements.push(Math.floor(amountLoan));
     inputLoanAmount.value = '';
     printAcc(accountUser);
   }
@@ -238,4 +241,11 @@ btnClose.addEventListener('click', function (e) {
     });
   }
   inputCloseUsername.value = inputClosePin.value = '';
+});
+
+let sorted = false;
+btnSort.addEventListener('click', function (e) {
+  e.preventDefault();
+  displayMovement(accountUser, !sorted);
+  sorted = !sorted;
 });
