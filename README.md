@@ -29,4 +29,11 @@ This project represents a simplified online banking dashboard where users can in
 
  ## Registration data
 
----
+  - account1
+  owner: ao
+  pin: 1111
+
+  - account2
+  owner: oh
+  pin: 2222
+
